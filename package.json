@@ -13,7 +13,7 @@
     "dev:web": "vite --config client/vite.config.js",
     "build": "vite build --config client/vite.config.js",
     "start": "node server/index.js",
-    "test": "node --test --test-reporter=spec tests/",
+    "test": "node --test --test-reporter=spec \"tests/**/*.test.js\"",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
