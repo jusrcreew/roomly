@@ -1,8 +1,4 @@
-import {
-  BOOKING_LIMITS,
-  PAGINATION,
-  WORKING_HOURS,
-} from './constants.js';
+import { BOOKING_LIMITS, PAGINATION, WORKING_HOURS } from './constants.js';
 import { isValidDateTime, minutesBetween, nowLocalDateTime } from './time.js';
 
 export function isPlainObject(value) {
@@ -11,9 +7,7 @@ export function isPlainObject(value) {
 
 export function isEmail(value) {
   return (
-    typeof value === 'string' &&
-    value.length <= 254 &&
-    /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value)
+    typeof value === 'string' && value.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value)
   );
 }
 

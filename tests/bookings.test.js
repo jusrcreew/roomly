@@ -66,7 +66,9 @@ describe('Бронирования: CRUD, конфликты, права, фил
     assert.equal(mine.body.meta.scope, 'mine');
     assert.ok(mine.body.data.every((b) => b.user.id === alice.id));
 
-    const detail = await request(baseUrl, 'GET', `/api/bookings/${booking.id}`, { token: aliceToken });
+    const detail = await request(baseUrl, 'GET', `/api/bookings/${booking.id}`, {
+      token: aliceToken,
+    });
     assert.equal(detail.status, 200);
     assert.equal(detail.body.data.id, booking.id);
   });
@@ -80,7 +82,12 @@ describe('Бронирования: CRUD, конфликты, права, фил
   it('FR-15: валидирует поля брони (время, рабочее окно, тема)', async () => {
     const cases = [
       { startsAt: '2099-06-15T12:00', endsAt: '2099-06-15T11:00', field: 'endsAt' },
-      { startsAt: '2099-06-15T08:30', endsAt: '2099-06-15T09:00', field: 'startsAt', override: true },
+      {
+        startsAt: '2099-06-15T08:30',
+        endsAt: '2099-06-15T09:00',
+        field: 'startsAt',
+        override: true,
+      },
       { startsAt: '2099-06-15T07:00', endsAt: '2099-06-15T08:30', field: 'startsAt' },
       { startsAt: '2099-06-15T21:30', endsAt: '2099-06-15T22:30', field: 'endsAt' },
       { startsAt: '2099-06-15T22:00', endsAt: '2099-06-16T01:00', field: 'endsAt' },
@@ -95,7 +102,11 @@ describe('Бронирования: CRUD, конфликты, права, фил
         startsAt: item.startsAt,
         endsAt: item.endsAt,
       });
-      assert.equal(res.status, 400, `Ожидалась ошибка валидации для ${item.startsAt}–${item.endsAt}`);
+      assert.equal(
+        res.status,
+        400,
+        `Ожидалась ошибка валидации для ${item.startsAt}–${item.endsAt}`,
+      );
       assert.equal(res.body.error.code, 'VALIDATION_ERROR');
       assert.ok(res.body.error.fields[item.field], `Ожидалась ошибка поля ${item.field}`);
     }
@@ -282,7 +293,9 @@ describe('Бронирования: CRUD, конфликты, права, фил
     });
     const id = created.body.data.id;
 
-    const cancelled = await request(baseUrl, 'DELETE', `/api/bookings/${id}`, { token: aliceToken });
+    const cancelled = await request(baseUrl, 'DELETE', `/api/bookings/${id}`, {
+      token: aliceToken,
+    });
     assert.equal(cancelled.status, 200);
     assert.equal(cancelled.body.data.status, 'cancelled');
 
@@ -318,7 +331,9 @@ describe('Бронирования: CRUD, конфликты, права, фил
       assert.equal(res.status, 201);
     }
 
-    const byDate = await request(baseUrl, 'GET', `/api/bookings?date=${date}&sort=date_asc`, { token: aliceToken });
+    const byDate = await request(baseUrl, 'GET', `/api/bookings?date=${date}&sort=date_asc`, {
+      token: aliceToken,
+    });
     assert.equal(byDate.status, 200);
     assert.equal(byDate.body.meta.total, 5);
     assert.deepEqual(
@@ -329,26 +344,45 @@ describe('Бронирования: CRUD, конфликты, права, фил
     const cancelledOne = byDate.body.data[0].id;
     await request(baseUrl, 'DELETE', `/api/bookings/${cancelledOne}`, { token: aliceToken });
 
-    const activeOnly = await request(baseUrl, 'GET', `/api/bookings?date=${date}&status=active`, { token: aliceToken });
+    const activeOnly = await request(baseUrl, 'GET', `/api/bookings?date=${date}&status=active`, {
+      token: aliceToken,
+    });
     assert.equal(activeOnly.body.meta.total, 4);
     assert.ok(activeOnly.body.data.every((b) => b.status === 'active'));
 
-    const cancelledOnly = await request(baseUrl, 'GET', `/api/bookings?date=${date}&status=cancelled`, { token: aliceToken });
+    const cancelledOnly = await request(
+      baseUrl,
+      'GET',
+      `/api/bookings?date=${date}&status=cancelled`,
+      { token: aliceToken },
+    );
     assert.equal(cancelledOnly.body.meta.total, 1);
     assert.equal(cancelledOnly.body.data[0].status, 'cancelled');
 
-    const byRoom = await request(baseUrl, 'GET', `/api/bookings?date=${date}&roomId=${roomB.id}`, { token: aliceToken });
+    const byRoom = await request(baseUrl, 'GET', `/api/bookings?date=${date}&roomId=${roomB.id}`, {
+      token: aliceToken,
+    });
     assert.ok(byRoom.body.data.length > 0);
     assert.ok(byRoom.body.data.every((b) => b.roomId === roomB.id));
 
-    const page = await request(baseUrl, 'GET', `/api/bookings?date=${date}&sort=date_asc&page=2&limit=2`, { token: aliceToken });
+    const page = await request(
+      baseUrl,
+      'GET',
+      `/api/bookings?date=${date}&sort=date_asc&page=2&limit=2`,
+      { token: aliceToken },
+    );
     assert.equal(page.body.data.length, 2);
     assert.equal(page.body.meta.total, 5);
     assert.equal(page.body.meta.totalPages, 3);
     assert.equal(page.body.meta.page, 2);
-    assert.deepEqual(page.body.data.map((b) => b.title), ['Встреча 3', 'Встреча 4']);
+    assert.deepEqual(
+      page.body.data.map((b) => b.title),
+      ['Встреча 3', 'Встреча 4'],
+    );
 
-    const invalid = await request(baseUrl, 'GET', '/api/bookings?status=deleted&date=bad&page=0', { token: aliceToken });
+    const invalid = await request(baseUrl, 'GET', '/api/bookings?status=deleted&date=bad&page=0', {
+      token: aliceToken,
+    });
     assert.equal(invalid.status, 400);
     assert.ok(invalid.body.error.fields.status);
     assert.ok(invalid.body.error.fields.date);
@@ -363,12 +397,16 @@ describe('Бронирования: CRUD, конфликты, права, фил
     assert.ok(userIds.has(alice.id));
     assert.ok(userIds.has(bob.id));
 
-    const onlyBob = await request(baseUrl, 'GET', `/api/bookings?limit=50&userId=${bob.id}`, { token: adminToken });
+    const onlyBob = await request(baseUrl, 'GET', `/api/bookings?limit=50&userId=${bob.id}`, {
+      token: adminToken,
+    });
     assert.ok(onlyBob.body.data.length > 0);
     assert.ok(onlyBob.body.data.every((b) => b.user.id === bob.id));
 
     const bobBooking = onlyBob.body.data.find((b) => b.status === 'active');
-    const adminCancel = await request(baseUrl, 'DELETE', `/api/bookings/${bobBooking.id}`, { token: adminToken });
+    const adminCancel = await request(baseUrl, 'DELETE', `/api/bookings/${bobBooking.id}`, {
+      token: adminToken,
+    });
     assert.equal(adminCancel.status, 200);
     assert.equal(adminCancel.body.data.status, 'cancelled');
 

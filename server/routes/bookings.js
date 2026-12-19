@@ -191,9 +191,7 @@ export function createBookingsRouter({ db, auth }) {
       .prepare(`SELECT COUNT(*) AS total FROM bookings b ${whereSql}`)
       .get(...params);
     const rows = db
-      .prepare(
-        `${BOOKING_SELECT} ${whereSql} ORDER BY ${BOOKING_SORTS[sortKey]} LIMIT ? OFFSET ?`,
-      )
+      .prepare(`${BOOKING_SELECT} ${whereSql} ORDER BY ${BOOKING_SORTS[sortKey]} LIMIT ? OFFSET ?`)
       .all(...params, limit, (page - 1) * limit);
 
     sendData(res, rows.map(serializeBooking), {
@@ -280,15 +278,7 @@ export function createBookingsRouter({ db, auth }) {
       `UPDATE bookings
        SET title = ?, comment = ?, starts_at = ?, ends_at = ?, status = ?, updated_at = ?
        WHERE id = ?`,
-    ).run(
-      value.title,
-      value.comment,
-      body.startsAt,
-      body.endsAt,
-      nextStatus,
-      nowIso(),
-      booking.id,
-    );
+    ).run(value.title, value.comment, body.startsAt, body.endsAt, nextStatus, nowIso(), booking.id);
     sendData(res, serializeBooking(findBookingRow.get(booking.id)));
   });
 
@@ -296,9 +286,10 @@ export function createBookingsRouter({ db, auth }) {
     const booking = getBookingOrFail(req.params.id);
     assertCanManage(booking, req.user);
     if (booking.status !== 'cancelled') {
-      db.prepare(
-        "UPDATE bookings SET status = 'cancelled', updated_at = ? WHERE id = ?",
-      ).run(nowIso(), booking.id);
+      db.prepare("UPDATE bookings SET status = 'cancelled', updated_at = ? WHERE id = ?").run(
+        nowIso(),
+        booking.id,
+      );
     }
     sendData(res, serializeBooking(findBookingRow.get(booking.id)));
   });

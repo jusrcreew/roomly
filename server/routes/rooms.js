@@ -3,12 +3,7 @@ import { EQUIPMENT_OPTIONS, PAGINATION, ROLES } from '../constants.js';
 import { ApiError, assertNoErrors } from '../errors.js';
 import { sendCreated, sendData, sendNoContent } from '../http.js';
 import { isValidDate, nowIso, nowLocalDateTime, todayLocalDate } from '../time.js';
-import {
-  isPlainObject,
-  parseIdParam,
-  parseIntegerQuery,
-  parsePagination,
-} from '../validation.js';
+import { isPlainObject, parseIdParam, parseIntegerQuery, parsePagination } from '../validation.js';
 
 const SORTS = {
   name: 'r.name COLLATE NOCASE ASC',
@@ -114,10 +109,11 @@ export function createRoomsRouter({ db, auth }) {
   router.get('/', (req, res) => {
     const query = req.query;
     const fields = {};
-    const { page, limit, fields: paginationFields } = parsePagination(
-      query,
-      PAGINATION.defaultRoomsLimit,
-    );
+    const {
+      page,
+      limit,
+      fields: paginationFields,
+    } = parsePagination(query, PAGINATION.defaultRoomsLimit);
     Object.assign(fields, paginationFields);
 
     const search = typeof query.search === 'string' ? query.search.trim() : '';

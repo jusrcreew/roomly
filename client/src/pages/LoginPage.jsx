@@ -75,7 +75,9 @@ export default function LoginPage() {
       <div className="auth-card card">
         <p className="auth-card__eyebrow">Вход в аккаунт</p>
         <h1 className="auth-card__title">Рады видеть вас снова</h1>
-        <p className="auth-card__text">Войдите, чтобы бронировать переговорные и управлять встречами.</p>
+        <p className="auth-card__text">
+          Войдите, чтобы бронировать переговорные и управлять встречами.
+        </p>
 
         {formError ? (
           <div className="alert alert--error" role="alert">

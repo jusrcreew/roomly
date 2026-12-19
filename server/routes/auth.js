@@ -121,10 +121,7 @@ export function createAuthRouter({ db, config, auth }) {
       });
     }
     const passwordHash = await hashPassword(body.newPassword, config.bcryptRounds);
-    db.prepare('UPDATE users SET password_hash = ? WHERE id = ?').run(
-      passwordHash,
-      req.user.id,
-    );
+    db.prepare('UPDATE users SET password_hash = ? WHERE id = ?').run(passwordHash, req.user.id);
     sendData(res, { changed: true, updatedAt: nowIso() });
   });
 

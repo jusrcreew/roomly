@@ -8,12 +8,7 @@ import StatusBadge from '../components/StatusBadge.jsx';
 import { EmptyState, ErrorAlert, PageLoader } from '../components/States.jsx';
 import { BOOKING_STATUS_OPTIONS } from '../constants.js';
 import { useToast } from '../context/ToastContext.jsx';
-import {
-  formatDate,
-  formatDateTimeShort,
-  formatTimeRange,
-  splitDateTime,
-} from '../utils.js';
+import { formatDate, formatDateTimeShort, formatTimeRange, splitDateTime } from '../utils.js';
 
 const PAGE_SIZE = 6;
 
@@ -132,7 +127,9 @@ export default function MyBookingsPage() {
       <header className="page-head">
         <div>
           <h1 className="page-title">Мои брони</h1>
-          <p className="page-subtitle">Здесь собраны все ваши встречи: редактируйте время или отменяйте бронь.</p>
+          <p className="page-subtitle">
+            Здесь собраны все ваши встречи: редактируйте время или отменяйте бронь.
+          </p>
         </div>
         <Link to="/" className="btn btn--primary">
           Забронировать ещё
@@ -196,7 +193,11 @@ export default function MyBookingsPage() {
           }
           action={
             hasFilters ? (
-              <button type="button" className="btn btn--primary" onClick={() => setSearchParams({}, { replace: true })}>
+              <button
+                type="button"
+                className="btn btn--primary"
+                onClick={() => setSearchParams({}, { replace: true })}
+              >
                 Сбросить фильтры
               </button>
             ) : (

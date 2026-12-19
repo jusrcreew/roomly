@@ -303,7 +303,12 @@ function AdminRooms() {
             нельзя отменить. Если на комнату есть активные брони, удаление будет отклонено.
           </p>
           <div className="form-actions">
-            <button type="button" className="btn btn--danger" onClick={handleDelete} disabled={busy}>
+            <button
+              type="button"
+              className="btn btn--danger"
+              onClick={handleDelete}
+              disabled={busy}
+            >
               {busy ? 'Удаляем…' : 'Да, удалить'}
             </button>
             <button
@@ -508,7 +513,12 @@ function AdminBookings() {
             </select>
           </div>
           <div className="filters__actions">
-            <button type="button" className="btn btn--ghost" onClick={resetFilters} disabled={!hasFilters}>
+            <button
+              type="button"
+              className="btn btn--ghost"
+              onClick={resetFilters}
+              disabled={!hasFilters}
+            >
               Сбросить
             </button>
           </div>
@@ -544,9 +554,7 @@ function AdminBookings() {
                   <tr key={booking.id}>
                     <td>
                       <span className="table__title">{booking.title}</span>
-                      {booking.comment ? (
-                        <div className="table__sub">{booking.comment}</div>
-                      ) : null}
+                      {booking.comment ? <div className="table__sub">{booking.comment}</div> : null}
                     </td>
                     <td>{booking.room.name}</td>
                     <td className="hide-sm">
@@ -554,7 +562,9 @@ function AdminBookings() {
                       <div className="table__sub">{booking.user.email}</div>
                     </td>
                     <td>
-                      <span className="table__title">{formatDate(booking.startsAt.slice(0, 10), { withWeekday: false })}</span>
+                      <span className="table__title">
+                        {formatDate(booking.startsAt.slice(0, 10), { withWeekday: false })}
+                      </span>
                       <div className="table__sub">
                         {formatTimeRange(booking.startsAt, booking.endsAt)}
                       </div>
@@ -603,9 +613,9 @@ function AdminBookings() {
       {cancelling ? (
         <Modal title="Отменить бронь пользователя?" onClose={() => !busyId && setCancelling(null)}>
           <p>
-            Бронь «{cancelling.title}» пользователя {cancelling.user.name} ({cancelling.user.email}) на{' '}
-            {formatDate(cancelling.startsAt.slice(0, 10))}, {formatTimeRange(cancelling.startsAt, cancelling.endsAt)}{' '}
-            будет отменена.
+            Бронь «{cancelling.title}» пользователя {cancelling.user.name} ({cancelling.user.email})
+            на {formatDate(cancelling.startsAt.slice(0, 10))},{' '}
+            {formatTimeRange(cancelling.startsAt, cancelling.endsAt)} будет отменена.
           </p>
           <div className="form-actions">
             <button
@@ -719,7 +729,9 @@ function AdminStats() {
                 <span className="bars__track" aria-hidden="true">
                   <span
                     className="bars__fill"
-                    style={{ width: `${Math.round((room.bookingsCount / maxRoomBookings) * 100)}%` }}
+                    style={{
+                      width: `${Math.round((room.bookingsCount / maxRoomBookings) * 100)}%`,
+                    }}
                   />
                 </span>
                 <span className="bars__value">{room.bookingsCount}</span>

@@ -3,11 +3,7 @@ export default function Pagination({ page, totalPages, total, onChange }) {
     return null;
   }
   if (totalPages <= 1) {
-    return (
-      <p className="pagination__summary">
-        Найдено: {total}
-      </p>
-    );
+    return <p className="pagination__summary">Найдено: {total}</p>;
   }
   return (
     <nav className="pagination" aria-label="Пагинация">

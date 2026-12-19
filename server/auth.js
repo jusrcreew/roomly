@@ -28,9 +28,7 @@ export function toPublicUser(row) {
 }
 
 export function createAuth({ db, config }) {
-  const findUser = db.prepare(
-    'SELECT id, name, email, role, created_at FROM users WHERE id = ?',
-  );
+  const findUser = db.prepare('SELECT id, name, email, role, created_at FROM users WHERE id = ?');
 
   function resolveUser(req) {
     const header = req.headers.authorization || '';

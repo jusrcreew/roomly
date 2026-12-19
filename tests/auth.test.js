@@ -1,13 +1,6 @@
 import { after, before, describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import {
-  ADMIN,
-  authToken,
-  login,
-  registerUser,
-  request,
-  startServer,
-} from './helpers.js';
+import { ADMIN, authToken, login, registerUser, request, startServer } from './helpers.js';
 
 describe('Аутентификация и служебные маршруты', () => {
   let ctx;

@@ -202,7 +202,12 @@ export default function RoomsPage() {
             </select>
           </div>
           <div className="filters__actions">
-            <button type="button" className="btn btn--ghost" onClick={handleReset} disabled={!hasFilters}>
+            <button
+              type="button"
+              className="btn btn--ghost"
+              onClick={handleReset}
+              disabled={!hasFilters}
+            >
               Сбросить
             </button>
           </div>
@@ -229,7 +234,13 @@ export default function RoomsPage() {
         <>
           <div className="results-head">
             <p className="results-head__count">
-              Найдено: {formatCount(meta?.total ?? rooms.length, 'переговорная', 'переговорные', 'переговорных')}
+              Найдено:{' '}
+              {formatCount(
+                meta?.total ?? rooms.length,
+                'переговорная',
+                'переговорные',
+                'переговорных',
+              )}
             </p>
             {hasFilters ? (
               <p className="results-head__note">Условия поиска сохранены в адресной строке</p>

@@ -5,13 +5,7 @@ import BookingForm from '../components/BookingForm.jsx';
 import { ErrorAlert, PageLoader } from '../components/States.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useToast } from '../context/ToastContext.jsx';
-import {
-  formatCount,
-  formatDate,
-  formatPrice,
-  formatTimeRange,
-  todayDate,
-} from '../utils.js';
+import { formatCount, formatDate, formatPrice, formatTimeRange, todayDate } from '../utils.js';
 
 export default function RoomPage() {
   const { id } = useParams();
@@ -196,10 +190,7 @@ export default function RoomPage() {
             </div>
 
             {scheduleError ? (
-              <ErrorAlert
-                message={scheduleError}
-                onRetry={() => setReloadKey((key) => key + 1)}
-              />
+              <ErrorAlert message={scheduleError} onRetry={() => setReloadKey((key) => key + 1)} />
             ) : null}
             {scheduleLoading ? <p className="muted">Загружаем расписание…</p> : null}
             {!scheduleLoading && !scheduleError && schedule.length === 0 ? (
@@ -211,7 +202,9 @@ export default function RoomPage() {
               <ul className="slots">
                 {schedule.map((slot) => (
                   <li key={slot.id} className={`slot ${slot.mine ? 'slot--mine' : ''}`}>
-                    <span className="slot__time">{formatTimeRange(slot.startsAt, slot.endsAt)}</span>
+                    <span className="slot__time">
+                      {formatTimeRange(slot.startsAt, slot.endsAt)}
+                    </span>
                     <span className="slot__title">{slot.title}</span>
                     {slot.mine ? <span className="badge badge--primary">Моя</span> : null}
                   </li>

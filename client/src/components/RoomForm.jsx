@@ -74,13 +74,19 @@ export default function RoomForm({ initialValues, onSubmit, onCancel }) {
     } catch (error) {
       if (error instanceof ApiError) {
         const mapped = {};
-        ['name', 'description', 'capacity', 'floor', 'pricePerHour', 'equipment', 'isActive'].forEach(
-          (key) => {
-            if (error.fields && error.fields[key]) {
-              mapped[key] = error.fields[key];
-            }
-          },
-        );
+        [
+          'name',
+          'description',
+          'capacity',
+          'floor',
+          'pricePerHour',
+          'equipment',
+          'isActive',
+        ].forEach((key) => {
+          if (error.fields && error.fields[key]) {
+            mapped[key] = error.fields[key];
+          }
+        });
         if (Object.keys(mapped).length > 0) {
           setErrors(mapped);
         } else {
@@ -227,7 +233,11 @@ export default function RoomForm({ initialValues, onSubmit, onCancel }) {
 
       <div className="form-actions">
         <button type="submit" className="btn btn--primary" disabled={submitting}>
-          {submitting ? 'Сохранение…' : initialValues ? 'Сохранить изменения' : 'Добавить переговорную'}
+          {submitting
+            ? 'Сохранение…'
+            : initialValues
+              ? 'Сохранить изменения'
+              : 'Добавить переговорную'}
         </button>
         {onCancel ? (
           <button type="button" className="btn btn--ghost" onClick={onCancel} disabled={submitting}>
