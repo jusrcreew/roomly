@@ -140,7 +140,7 @@ export function createBookingsRouter({ db, auth }) {
       fields.roomId = 'Идентификатор переговорной должен быть положительным целым числом';
     }
 
-    let userId = null;
+    let userId;
     if (isAdmin) {
       const parsedUser = parseIntegerQuery(query.userId, {
         min: 1,
