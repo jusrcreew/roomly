@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: roomly
+    runtime: node
+    plan: starter
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: DB_PATH
+        value: /data/roomly.db
+      - key: ADMIN_EMAIL
+        value: admin@roomly.local
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: ADMIN_NAME
+        value: Администратор
+      - key: SEED_DEMO
+        value: 'true'
+    disk:
+      name: roomly-data
+      mountPath: /data
+      sizeGB: 1

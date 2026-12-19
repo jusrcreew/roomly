@@ -1,0 +1,15 @@
+node_modules
+client/dist
+data
+.git
+.gitignore
+.env
+.env.*
+coverage
+tests
+*.log
+*.md
+SPEC.docx
+render.yaml
+.vscode
+.idea
